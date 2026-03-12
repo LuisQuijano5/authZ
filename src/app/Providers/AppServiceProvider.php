@@ -23,6 +23,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        
+        Event::listen(
+            SocialiteWasCalled::class,
+            [SpotifyExtendSocialite::class, 'handle'],
+            //[DiscordExtendSocialite::class, 'handle']
+        );
+
+        // jajaja todo esto pq se me olvido instalarlo antes --- IGNORE ---
+        $discordClass = 'SocialiteProviders\Discord\DiscordExtendSocialite';
+
+        if (class_exists($discordClass)) {
+            Event::listen(
+                SocialiteWasCalled::class,
+                [$discordClass, 'handle']
+            );
+        }
     }
 }
